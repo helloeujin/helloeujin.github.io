@@ -7,20 +7,19 @@ import ReactGA from "react-ga";
 import { useEffect, useRef } from "react";
 import Matter from "matter-js";
 import data from "./data/data.json";
-import { EMAIL, MedalIcon } from "./shared";
 
 /*
- * A keyword pill falls from the top of the screen, lands on the name in the
- * hero, bounces onto the "View work" button and then flies out of the
- * viewport, so it never rests on top of the name.
+ * A keyword pill falls from the top of the screen, lands on "design" in the
+ * hero headline, bounces onto the top of the featured project's media and then
+ * flies out of the viewport, so it never comes to rest on the page.
  */
 const IntroKeywordAnimation = () => {
   const tagRef = useRef(null);
 
   useEffect(() => {
     const tag = tagRef.current;
-    const name = document.querySelector(".hero .name");
-    const target = document.querySelector(".hero .btn-primary");
+    const name = document.querySelector(".hero .hero-key");
+    const target = document.querySelector(".featured-media");
 
     if (!tag || !name || !target) return undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -76,6 +75,27 @@ const IntroKeywordAnimation = () => {
         { isStatic: true, label: "target-platform" }
       );
 
+      // Launch speed that lands the pill on the target platform: step Matter's
+      // integrator (gravity plus air friction) until the arc comes back down
+      // to the platform, then spread the horizontal distance over that time.
+      const launchTowardTarget = (vy0) => {
+        const g = engine.gravity.y * engine.gravity.scale * (1000 / 60) ** 2;
+        const damp = 1 - tagBody.frictionAir;
+        const landingY = targetRect.top - 2 - tagRect.height / 2;
+        let y = tagBody.position.y;
+        let vy = vy0;
+        let keep = 1;
+        let reach = 0;
+        for (let step = 0; step < 600; step += 1) {
+          vy = vy * damp + g;
+          y += vy;
+          keep *= damp;
+          reach += keep;
+          if (vy > 0 && y >= landingY) break;
+        }
+        return { x: (targetX - tagBody.position.x) / reach, y: vy0 };
+      };
+
       tag.style.visibility = "visible";
       Composite.add(engine.world, [tagBody, namePlatform, targetPlatform]);
 
@@ -97,17 +117,17 @@ const IntroKeywordAnimation = () => {
             phase = 1;
             Composite.remove(engine.world, namePlatform);
             flash(name);
-            Body.setVelocity(tagBody, {
-              x: (targetX - tagBody.position.x) / 60,
-              y: -6.5,
-            });
+            Body.setVelocity(tagBody, launchTowardTarget(-6.5));
             Body.setAngularVelocity(tagBody, 0.025);
           } else if (phase === 1 && labels.includes("target-platform")) {
             phase = 2;
             Composite.remove(engine.world, targetPlatform);
             flash(target);
-            Body.setVelocity(tagBody, { x: -11, y: -6.5 });
-            Body.setAngularVelocity(tagBody, -0.05);
+            // Carry on the way it was travelling, fast enough to clear the
+            // screen before it can drop across the featured media.
+            const dir = tagBody.velocity.x >= 0 ? 1 : -1;
+            Body.setVelocity(tagBody, { x: 16 * dir, y: -9 });
+            Body.setAngularVelocity(tagBody, 0.05 * dir);
           }
         });
       };
@@ -117,6 +137,8 @@ const IntroKeywordAnimation = () => {
 
         const offscreen =
           tagBody.position.x < -tagRect.width ||
+          tagBody.position.x >
+            document.documentElement.clientWidth + tagRect.width ||
           tagBody.position.y > pageBottom;
         if (offscreen) {
           tag.style.visibility = "hidden";
@@ -179,8 +201,8 @@ const Nav = () => (
         <a href="#awards">Awards</a>
         <a href="#talks">Talks</a>
       </nav>
-      <a className="btn btn-primary btn-small" href={`mailto:${EMAIL}`}>
-        Email me
+      <a className="btn btn-light btn-small" href="#contact">
+        Contact
       </a>
     </div>
   </header>
@@ -188,28 +210,11 @@ const Nav = () => (
 
 const Hero = () => (
   <section className="hero container" id="top">
-    <p className="eyebrow">
-      <span className="name">Youjin Shin</span> · Visual journalist and
-      developer
-    </p>
-    <h1>I design, code and tell stories with data.</h1>
-    <p className="hero-sub">
-      Data visualization and interactive stories at The Straits Times, and
-      founder of VisualPlot, a data visualization studio. Previously at The
-      Washington Post, The Wall Street Journal and MIT Senseable City Lab.
-    </p>
-    <div className="badge badge-gold hero-badge">
-      <MedalIcon />
-      2026 Society for News Design Gold · Art Direction Portfolio
-    </div>
-    <div className="hero-actions">
-      <a className="btn btn-primary" href="#work">
-        View work
-      </a>
-      <a className="btn btn-light" href={`mailto:${EMAIL}`}>
-        Get in touch
-      </a>
-    </div>
+    <h1>
+      I <span className="hero-key">design</span>, code and tell stories with
+      data.
+    </h1>
+    <p className="hero-greeting">Hello, I’m Youjin Shin. Nice to meet you :)</p>
   </section>
 );
 

@@ -1,7 +1,20 @@
 @import "./Consts.scss";
 
 .media {
+  position: relative;
   overflow: hidden;
+  border-radius: $radius;
+  // Hairline drawn over the image so white artwork still shows its edge.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+    pointer-events: none;
+  }
+  // Keeps the rounded clip in Safari while the image scales on hover.
+  transform: translateZ(0);
   background: $light;
   img {
     width: 100%;
@@ -11,19 +24,6 @@
   }
 }
 
-.arrow {
-  display: inline-block;
-  transition: transform 200ms ease;
-}
-
-.award-pills {
-  list-style: none;
-  padding: 0;
-  margin: 14px 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
 
 /* FEATURED */
 .featured {
@@ -31,13 +31,42 @@
   text-decoration: none;
   color: inherit;
 
+  // Nudged when the intro keyword pill bounces off it (see App.js).
+  .featured-media {
+    transition: transform 220ms ease, box-shadow 320ms ease;
+    &.impact-highlight {
+      transform: translate3d(0, 4px, 0);
+      box-shadow: 0 0 0 4px rgba($highlight-color, 0.35);
+    }
+  }
+
   .featured-media {
     aspect-ratio: 16 / 7;
-    border-radius: 24px;
+    border-radius: $radius-lg;
     @media (max-width: $width-sm) {
       aspect-ratio: 4 / 3;
-      border-radius: 18px;
+      border-radius: $radius;
     }
+  }
+  // The clip is a round sky view on pure black: show all of it, letterboxed
+  // on matching black, instead of cropping it to the frame.
+  .featured-media.is-video {
+    // Taller than the 16:7 image frame so the circle reads larger.
+    aspect-ratio: 16 / 9;
+    background: #000;
+    @media (max-width: $width-sm) {
+      aspect-ratio: 4 / 3;
+    }
+    video,
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+  &:hover .featured-media.is-video img {
+    transform: none;
   }
   .featured-body {
     margin-top: 24px;
@@ -54,14 +83,13 @@
     color: #444;
     margin: 0;
   }
-  &:hover {
-    .media img {
-      transform: scale(1.03);
-    }
-    .arrow {
-      transform: translateX(4px);
-    }
+  &:hover .media img {
+    transform: scale(1.03);
   }
+}
+
+.work {
+  padding-bottom: $section-space;
 }
 
 /* GRID */
@@ -77,29 +105,26 @@
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px 24px;
 }
 .chip {
-  height: 36px;
-  padding: 0 16px;
-  border: 1px solid $line;
-  border-radius: 999px;
-  background: #fff;
-  color: $ink;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: $grey;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease,
-    border-color 140ms ease;
+  transition: color 140ms ease, border-color 140ms ease;
 
   &:hover {
-    border-color: #bdbbb5;
+    color: $ink;
   }
   &.active {
-    background: $ink;
-    border-color: $ink;
-    color: #fff;
+    color: $ink;
+    border-bottom-color: $ink;
   }
   &:focus-visible {
     outline: 2px solid $highlight-color;
@@ -124,7 +149,6 @@
 
   .card-media {
     aspect-ratio: 3 / 2;
-    border-radius: 16px;
     margin-bottom: 16px;
   }
   .card-title {
@@ -146,17 +170,12 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  &:hover {
-    .media img {
-      transform: scale(1.03);
-    }
-    .arrow {
-      transform: translateX(4px);
-    }
+  &:hover .media img {
+    transform: scale(1.03);
   }
   &:focus-visible {
     outline: 2px solid $highlight-color;
     outline-offset: 6px;
-    border-radius: 18px;
+    border-radius: $radius + 6px;
   }
 }

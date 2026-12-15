@@ -1,8 +1,21 @@
 [
   {
+    "hed": "What Singapore loses to the light",
+    "desc": "Exploring the hidden costs of Singapore’s bright nights",
+    "tags": ["Data visualization", "3D"],
+    "keyword": "Light pollution",
+    "outlet": "The Straits Times",
+    "year": "2026",
+    "awards": [],
+    "img": "lightpollution3.webp",
+    "video": "lightpollution.mp4",
+    "poster": "lightpollution-poster.webp",
+    "url": "https://www.straitstimes.com/multimedia/graphics/2026/12/light-pollution-singapore/index.html"
+  },
+  {
     "hed": "Fake news spreads like an epidemic. Here’s how to stop it.",
     "desc": "Simulation showing how misinformation spreads like an epidemic and how debunking can slow it down",
-    "tag": "Data visualization",
+    "tags": ["Data visualization", "Simulation"],
     "keyword": "Misinformation",
     "outlet": "The Straits Times",
     "year": "2026",
@@ -13,7 +26,7 @@
   {
     "hed": "AI chatbots know more about you than you realise",
     "desc": "An interactive experience revealing how AI chatbots profile you just from everyday questions",
-    "tag": "Data storytelling",
+    "tags": ["Data visualization"],
     "keyword": "AI & Privacy",
     "outlet": "The Straits Times",
     "year": "2026",
@@ -24,7 +37,7 @@
   {
     "hed": "Pokemon Tree of Life",
     "desc": "Visualizing over 1,350 Pokémon in a Tree of Life",
-    "tag": "Data visualization",
+    "tags": ["Data visualization"],
     "keyword": "Pokemon",
     "outlet": "The Straits Times",
     "year": "2026",
@@ -35,35 +48,29 @@
   {
     "hed": "Lost games",
     "desc": "Recreating Singapore's traditional games digitally",
-    "tag": "Game",
+    "tags": ["Game", "3D"],
     "keyword": "Cultural Heritage",
     "outlet": "The Straits Times",
     "year": "2025",
-    "awards": [
-      "SND Silver",
-      "SOPA Honorable Mention"
-    ],
+    "awards": ["SND Silver", "SOPA Honorable Mention"],
     "img": "lostgames2.jpeg",
     "url": "https://www.straitstimes.com/multimedia/graphics/2025/08/singapore-traditional-games/index.html"
   },
   {
     "hed": "Why handwriting matters",
-    "desc": "Analyzed handwriting in Singapore, using ML to identify three distinct writing styles",
-    "tag": "Data visualization",
+    "desc": "Analyzing handwriting in Singapore with machine learning to identify three distinct writing styles",
+    "tags": ["Data visualization"],
     "keyword": "Handwriting",
     "outlet": "The Straits Times",
     "year": "2025",
-    "awards": [
-      "SND Silver",
-      "SND Bronze (Typography)"
-    ],
+    "awards": ["SND Silver", "SND Bronze (Typography)"],
     "img": "handwriting.png",
     "url": "https://www.straitstimes.com/multimedia/graphics/2025/06/why-handwriting-matters/index.html"
   },
   {
     "hed": "Drowning in plastic",
     "desc": "Visualizing the journey of plastic in the ocean",
-    "tag": "Data visualization",
+    "tags": ["Data visualization", "3D"],
     "keyword": "Ocean Pollution",
     "outlet": "The Straits Times",
     "year": "2024",
@@ -78,18 +85,18 @@
   {
     "hed": "Disappearing Butterflies",
     "desc": "Visualizing butterflies under threat of extinction",
-    "tag": "Data visualization",
+    "tags": ["Data visualization", "3D"],
     "keyword": "Butterflies",
     "outlet": "The Straits Times",
     "year": "2024",
-    "awards": [],
+    "awards": ["SND Bronze"],
     "img": "butterflies_shell.jpg",
     "url": "https://www.straitstimes.com/multimedia/graphics/2024/12/singapore-butterflies-climate-change/index.html"
   },
   {
     "hed": "Big data visualization",
-    "desc": "Works of visualizing large amount of data",
-    "tag": "Data visualization",
+    "desc": "A collection of notebooks visualizing large datasets on Observable",
+    "tags": ["Data visualization", "3D"],
     "keyword": "Big Data",
     "outlet": "Observable",
     "year": "",
@@ -99,51 +106,41 @@
   },
   {
     "hed": "How does an autonomous car work? Not so great.",
-    "desc": "Reporting, design and development",
-    "tag": "Game",
+    "desc": "Testing the self-driving industry’s promises in an interactive 3D simulation",
+    "tags": ["Game", "3D", "Simulation"],
     "keyword": "Autonomous Cars",
     "outlet": "The Washington Post",
     "year": "2019",
-    "awards": [
-      "Malofiej Silver",
-      "Front Page Awards 1st",
-      "SND Bronze"
-    ],
+    "awards": ["Malofiej Silver", "Front Page Awards 1st", "SND Bronze"],
     "img": "autocar.png",
     "url": "https://www.washingtonpost.com/graphics/2019/business/how-does-an-autonomous-car-work/"
   },
   {
     "hed": "How epidemics like covid-19 end (and how to end them faster)",
-    "desc": "Simulating the covid epidemic",
-    "tag": "Data visualization",
+    "desc": "Simulating how masks and quarantines slow the spread of covid-19",
+    "tags": ["Data visualization", "Simulation"],
     "keyword": "Epidemics",
     "outlet": "The Washington Post",
     "year": "2020",
-    "awards": [
-      "SND Excellence"
-    ],
+    "awards": ["SND Excellence"],
     "img": "simulation.jpeg",
     "url": "https://www.washingtonpost.com/graphics/2020/health/coronavirus-how-epidemics-spread-and-end/?itid=ap_youjinshin"
   },
   {
     "hed": "What Bloomberg’s half-billion dollars in campaign spending would cost you on your budget",
-    "desc": "Design and development",
-    "tag": "Game",
+    "desc": "Scaling the fortunes of the ultra-rich down to the size of your own wallet",
+    "tags": ["Game"],
     "keyword": "Wealth",
     "outlet": "The Washington Post",
     "year": "2020",
-    "awards": [
-      "Malofiej Silver",
-      "Malofiej Bronze",
-      "SND Silver"
-    ],
+    "awards": ["Malofiej Silver", "Malofiej Bronze", "SND Silver"],
     "img": "billionaire.jpeg",
     "url": "https://www.washingtonpost.com/graphics/2020/politics/wealth-comparison/"
   },
   {
     "hed": "Coronavirus trackers",
-    "desc": "Data analysis, design and development",
-    "tag": "Data visualization",
+    "desc": "Tracking covid-19 cases, deaths and hospitalizations across U.S. states",
+    "tags": ["Data visualization"],
     "keyword": "COVID-19",
     "outlet": "The Washington Post",
     "year": "2020",
@@ -153,22 +150,19 @@
   },
   {
     "hed": "A mystery dinosaur in the nation’s basement",
-    "desc": "Design and development",
-    "tag": "3D storytelling",
+    "desc": "Examining a strange fossil skull in augmented reality: rare dinosaur or odd Triceratops?",
+    "tags": ["3D"],
     "keyword": "Dinosaurs",
     "outlet": "The Washington Post",
     "year": "2018",
-    "awards": [
-      "SND Silver",
-      "SND Bronze"
-    ],
+    "awards": ["SND Silver", "SND Bronze"],
     "img": "dino.png",
     "url": "https://www.washingtonpost.com/graphics/2018/national/smithsonian-dinosaur-augmented-reality/"
   },
   {
     "hed": "Playing for the ‘right reasons’",
-    "desc": "Design and development",
-    "tag": "Game",
+    "desc": "A retro-style video game where you play the Bachelorette in search of true love",
+    "tags": ["Game"],
     "keyword": "Reality TV",
     "outlet": "The Washington Post",
     "year": "2020",
@@ -178,22 +172,19 @@
   },
   {
     "hed": "Gridlock in the sky",
-    "desc": "Data analysis, design and development",
-    "tag": "Data visualization",
+    "desc": "Visualizing how rocket launches like SpaceX’s Falcon Heavy squeeze already congested airspace",
+    "tags": ["Data visualization", "3D"],
     "keyword": "Air Traffic",
     "outlet": "The Washington Post",
     "year": "2018",
-    "awards": [
-      "Malofiej Bronze",
-      "SND Bronze"
-    ],
+    "awards": ["Malofiej Bronze", "SND Silver", "SND Bronze"],
     "img": "sky.png",
     "url": "https://www.washingtonpost.com/graphics/2018/business/spacex-falcon-heavy-launch-faa-air-traffic/"
   },
   {
     "hed": "The many contradictions in Trump’s relationship with Russia",
-    "desc": "Reporting, data collection, design and development",
-    "tag": "Data storytelling",
+    "desc": "Tracking Trump’s shifting positions on Russia across four key areas",
+    "tags": ["Data visualization"],
     "keyword": "Politics",
     "outlet": "The Washington Post",
     "year": "2018",
@@ -203,14 +194,16 @@
   },
   {
     "hed": "How Las Vegas Police Scrambled to Find the Gunman",
-    "desc": "Design and development",
-    "tag": "Data storytelling",
+    "desc": "Reconstructing the police hunt for the Mandalay Bay shooter through radio communications",
+    "tags": ["Data visualization"],
     "keyword": "Breaking News",
     "outlet": "The Wall Street Journal",
     "year": "2017",
     "awards": [
       "Data Journalism Award",
-      "SND Excellence"
+      "SND Excellence",
+      "OJA Finalist",
+      "New York Press Club"
     ],
     "img": "lasvegas.jpeg",
     "url": "https://www.wsj.com/graphics/las-vegas-police-scramble-to-find-mandalay-bay-shooter/"

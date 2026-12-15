@@ -7,6 +7,11 @@ $width-sm: 600px;
 $container: 1240px;
 $gutter: 32px;
 $gutter-s: 20px;
+$section-space: clamp(96px, 11vw, 144px);
+
+// Radius
+$radius-lg: 16px; // featured media
+$radius: 12px; // card media
 
 // Color
 $ink: #111;
@@ -14,11 +19,8 @@ $grey: #6b6b6b;
 $grey-light: #8f8f8f;
 $line: #e6e4df;
 $light: #f1f0ec;
-$warm: #f7f6f3;
-$gold-bg: #fbf3dc;
-$gold-ink: #6b4800;
-$gold: #a06d00;
-$highlight-color: #1a19fd;
+$band: #f5f5f5; // grey section background
+$highlight-color: #6463eb; // matches public/favicon.png
 
 // Type
 $font-body: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;

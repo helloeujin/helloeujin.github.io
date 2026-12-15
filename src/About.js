@@ -42,7 +42,7 @@ const TOOLS = [
 ];
 
 const About = () => (
-  <section className="about-band" id="about">
+  <section className="band band-grey" id="about">
     <div className="container about">
       <div className="about-bio">
         <h2 className="section-title">About</h2>
@@ -54,12 +54,21 @@ const About = () => (
             rel="noreferrer"
           >
             The Straits Times
-          </a>
-          , and run{" "}
+          </a>{" "}
+          and run{" "}
           <a href="https://visual-plot.com/" target="_blank" rel="noreferrer">
             VisualPlot
           </a>
           , a studio specializing in data visualization and visual storytelling.
+          In 2026, I received a{" "}
+          <a
+            href="https://archive.snd.org/entries/af-32187"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Gold Medal
+          </a>{" "}
+          from the Society for News Design (SND) for my art direction portfolio.
         </p>
         <p>
           Previously, I was a graphics reporter at{" "}
@@ -70,9 +79,9 @@ const About = () => (
           >
             The Washington Post
           </a>
-          , where I built interactive stories, developed coronavirus trackers,
-          and contributed to the company’s data visualization and branding
-          color system. Before that, I worked at{" "}
+          , where I created interactive stories, developed coronavirus trackers,
+          and helped shape the organization’s color system for data
+          visualization and branding. Before joining the Post, I worked at{" "}
           <a href="https://www.wsj.com/" target="_blank" rel="noreferrer">
             The Wall Street Journal
           </a>{" "}
@@ -80,11 +89,13 @@ const About = () => (
           <a href="http://senseable.mit.edu/" target="_blank" rel="noreferrer">
             MIT Senseable City Lab
           </a>
-          , creating data visualizations for journalism and urban research.
+          , exploring the use of data visualization in journalism and urban
+          research.
         </p>
         <p>
-          I studied Mechanical Engineering and Robotics Engineering at Korea
-          University before earning a master’s degree from NYU’s{" "}
+          My background is in mechanical engineering and robotics, which I
+          studied at Korea University before earning a master’s degree from
+          NYU’s{" "}
           <a href="http://itp.nyu.edu/itp/" target="_blank" rel="noreferrer">
             Interactive Telecommunications Program (ITP)
           </a>
@@ -109,11 +120,7 @@ const About = () => (
         </ul>
 
         <h3 className="side-title">Tools</h3>
-        <ul className="tool-pills">
-          {TOOLS.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
+        <p className="tools">{TOOLS.join(", ")}</p>
       </div>
     </div>
   </section>

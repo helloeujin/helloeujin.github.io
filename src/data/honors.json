@@ -4,78 +4,82 @@
     "org": "SOPA Awards",
     "award": "Honorable Mention in Excellence in Journalistic Innovation",
     "desc": "",
-    "story": "Lost Games"
+    "project": "Lost games"
   },
   {
     "date": "05.2026",
     "org": "Society for News Design",
-    "award": "Gold, Individual",
-    "desc": "",
-    "story": "Art Direction Portfolio (Multiplatform)"
+    "award": "Gold",
+    "desc": "Art Direction Portfolio (Multiplatform)",
+    "story": "Individual portfolio",
+    "url": "https://archive.snd.org/entries/af-32187"
   },
-
   {
     "date": "05.2026",
     "org": "Society for News Design",
     "award": "Silver, Local & Regional (Digital: Single URL)",
     "desc": "",
-    "story": "Handwriting"
+    "story": "Handwriting",
+    "project": "Why handwriting matters"
   },
   {
     "date": "05.2026",
     "org": "Society for News Design",
     "award": "Silver, Lifestyle (Digital: Single URL)",
     "desc": "",
-    "story": "Lost games"
+    "project": "Lost games"
   },
   {
     "date": "05.2026",
     "org": "Society for News Design",
     "award": "Bronze, Use of Typography (Digital: Single URL)",
     "desc": "",
-    "story": "Handwriting"
+    "story": "Handwriting",
+    "project": "Why handwriting matters"
   },
   {
     "date": "05.2026",
     "org": "Society for News Design",
     "award": "Bronze, Lifestyle (Digital: Single URL)",
     "desc": "",
-    "story": "Coffee"
+    "story": "Coffee",
+    "project": "What was your last cup of coffee?"
   },
   {
     "date": "05.2025",
-    "org": "Wan-Ifra Digital Media Awards Asia",
+    "org": "WAN-IFRA Digital Media Awards Asia",
     "award": "Gold in Best Data Visualisation",
     "desc": "",
-    "story": "Drowning in plastic"
+    "project": "Drowning in plastic"
   },
   {
     "date": "05.2025",
-    "org": "Wan-Ifra Digital Media Awards Worldwide",
+    "org": "WAN-IFRA Digital Media Awards Worldwide",
     "award": "Finalist in Best Data Visualisation",
     "desc": "",
-    "story": "Drowning in plastic"
+    "project": "Drowning in plastic"
   },
   {
     "date": "05.2025",
     "org": "Society for News Design",
-    "award": "Bronze in InfoGraphics",
+    "award": "Bronze in Infographics",
     "desc": "",
-    "story": "Drowning in plastic"
+    "project": "Drowning in plastic"
   },
   {
     "date": "05.2025",
     "org": "Society for News Design",
     "award": "Bronze in Page Design",
     "desc": "",
-    "story": "Drowning in plastic"
+    "project": "Drowning in plastic"
   },
   {
     "date": "05.2025",
     "org": "Society for News Design",
-    "award": "Bronze in InfoGraphics",
+    "award": "Bronze in Infographics",
     "desc": "",
-    "story": "Flight of the common rose"
+    "story": "Butterflies",
+    "project": "Disappearing Butterflies"
   },
   {
     "date": "11.2023",
@@ -89,36 +93,40 @@
     "org": "Society for News Design",
     "award": "Award of Excellence",
     "desc": "Information Graphics: International",
-    "story": "Columbus monuments"
+    "story": "Columbus monuments",
+    "url": "https://www.washingtonpost.com/history/interactive/2021/christopher-columbus-monuments-america-map/"
   },
-
   {
     "date": "12.2021",
     "org": "Bloomberg Businessweek",
     "award": "Jealousy List 2021",
     "desc": "",
-    "story": "K-pop story"
+    "story": "K-pop",
+    "project": "Why is K-pop so popular"
   },
   {
     "date": "06.2021",
     "org": "Malofiej",
     "award": "Silver",
     "desc": "The Washington Post Graphics Portfolio",
-    "story": "Bloomberg's spending"
+    "story": "Bloomberg",
+    "project": "What Bloomberg’s half-billion dollars in campaign spending would cost you on your budget"
   },
   {
     "date": "06.2021",
     "org": "Malofiej",
     "award": "Bronze",
     "desc": "Features in Digital Infographics",
-    "story": "Bloomberg's spending"
+    "story": "Bloomberg",
+    "project": "What Bloomberg’s half-billion dollars in campaign spending would cost you on your budget"
   },
   {
     "date": "02.2021",
     "org": "Society for News Design",
-    "award": "Silver medal",
+    "award": "Silver",
     "desc": "The Washington Post Graphics Portfolio",
-    "story": "Bloomberg's spending"
+    "story": "Bloomberg",
+    "project": "What Bloomberg’s half-billion dollars in campaign spending would cost you on your budget"
   },
   {
     "date": "02.2021",
@@ -132,98 +140,120 @@
     "org": "Society for News Design",
     "award": "Award of Excellence",
     "desc": "Information Graphics: Health",
-    "story": "How epidemics like covid-19 end"
+    "story": "Covid simulation",
+    "project": "How epidemics like covid-19 end (and how to end them faster)"
   },
   {
     "date": "09.2020",
-    "org": "Front Page awards",
+    "org": "Front Page Awards",
     "award": "1st place in Best Graphics",
     "desc": "",
-    "story": "Autonomous car"
+    "story": "Autonomous car",
+    "project": "How does an autonomous car work? Not so great."
   },
   {
     "date": "08.2020",
     "org": "Malofiej",
-    "award": "Silver Medal",
+    "award": "Silver",
     "desc": "The Washington Post Graphics Portfolio",
-    "story": "Autonomous car"
+    "story": "Autonomous car",
+    "project": "How does an autonomous car work? Not so great."
   },
   {
     "date": "02.2020",
     "org": "Society for News Design",
-    "award": "Bronze medal",
+    "award": "Bronze",
     "desc": "The Washington Post Graphics Portfolio",
-    "story": "Autonomous car"
+    "story": "Autonomous car",
+    "project": "How does an autonomous car work? Not so great."
   },
   {
     "date": "03.2019",
     "org": "Malofiej",
-    "award": "Bronze medal",
+    "award": "Bronze",
     "desc": "Features in Digital Infographics",
-    "story": "Gridlock in the sky"
+    "story": "Air traffic",
+    "project": "Gridlock in the sky"
   },
   {
     "date": "02.2019",
     "org": "Society for News Design",
-    "award": "Silver medal",
+    "award": "Silver",
     "desc": "The Washington Post Graphics Portfolio",
-    "story": "Dinosaur AR, Air Traffic"
+    "works": [
+      {
+        "story": "Dinosaur",
+        "project": "A mystery dinosaur in the nation’s basement"
+      },
+      {
+        "story": "Air traffic",
+        "project": "Gridlock in the sky"
+      }
+    ]
   },
   {
     "date": "02.2019",
     "org": "Society for News Design",
-    "award": "Bronze medal",
-    "desc": "Individual Portfolio",
-    "story": "Information Graphics"
+    "award": "Bronze",
+    "desc": "Information Graphics",
+    "story": "Individual portfolio",
+    "url": "https://snd.org/47083-2/"
   },
   {
     "date": "02.2019",
     "org": "Society for News Design",
-    "award": "Bronze medal",
+    "award": "Bronze",
     "desc": "Information Graphics – Arts, Entertainment, Food, Travel & Lifestyle",
-    "story": "Dinosaur AR"
+    "story": "Dinosaur",
+    "project": "A mystery dinosaur in the nation’s basement"
   },
   {
     "date": "02.2019",
     "org": "Society for News Design",
-    "award": "Bronze medal",
+    "award": "Bronze",
     "desc": "Information Graphics – Business/Finance, Science, Technology, Transportation, Environment & Health",
-    "story": "Gridlock in the sky"
+    "story": "Air traffic",
+    "project": "Gridlock in the sky"
   },
   {
     "date": "08.2018",
-    "org": "Online Journalism Award",
+    "org": "Online Journalism Awards",
     "award": "Finalist for Excellence in Audio Digital Storytelling",
     "desc": "",
-    "story": "Las Vegas shooting"
+    "story": "Las Vegas shooting",
+    "project": "How Las Vegas Police Scrambled to Find the Gunman"
   },
   {
     "date": "05.2018",
-    "org": "New York Press Club awards",
-    "award": "Awarded in Infographics",
+    "org": "New York Press Club Awards",
+    "award": "Award in Infographics",
     "desc": "",
-    "story": "Las Vegas shooting"
+    "story": "Las Vegas shooting",
+    "project": "How Las Vegas Police Scrambled to Find the Gunman"
   },
   {
     "date": "04.2018",
     "org": "Data Journalism Awards",
-    "award": "Data visualization of the year",
+    "award": "Data Visualisation of the Year",
     "desc": "",
-    "story": "Coming to America"
+    "story": "Coming to America",
+    "url": "https://www.wsj.com/graphics/coming-to-america/"
   },
   {
     "date": "04.2018",
     "org": "Data Journalism Awards",
-    "award": "The chartbeat award for the best use of data in a breaking news story, within first 36 hours",
+    "award": "The Chartbeat Award for the best use of data in a breaking news story, within first 36 hours",
     "desc": "",
-    "story": "Las Vegas shooting"
+    "story": "Las Vegas shooting",
+    "project": "How Las Vegas Police Scrambled to Find the Gunman"
   },
   {
     "date": "02.2018",
     "org": "Society for News Design",
     "award": "Award of Excellence",
     "desc": "",
-    "story": "Individual portfolio"
+    "story": "Individual portfolio",
+    "url": "https://snd.org/47083-2/"
   },
   {
     "date": "02.2018",
@@ -237,34 +267,34 @@
     "org": "Society for News Design",
     "award": "Award of Excellence",
     "desc": "Breaking/Daily News: Single-subject project",
-    "story": "Las Vegas shooting"
+    "story": "Las Vegas shooting",
+    "project": "How Las Vegas Police Scrambled to Find the Gunman"
   },
-
   {
     "date": "04.2014",
-    "org": "MIT Ideas Global Challenge",
-    "award": "Awarded Grants from the MIT Ideas Global Challenge",
+    "org": "MIT IDEAS Global Challenge",
+    "award": "Grant recipient",
     "desc": "",
     "story": ""
   },
   {
     "date": "01.2014",
     "org": "Harvard i-lab Venture Incubation Program",
-    "award": "Selected as a resident for Spring 2014",
+    "award": "Resident, Spring 2014",
     "desc": "",
     "story": ""
   },
   {
     "date": "01.2014",
     "org": "Korea Institute of Startup and Entrepreneurship Development (KISED)",
-    "award": "Selected as one of 10 finalists at Startup Idea competition 2014",
+    "award": "One of 10 finalists, Startup Idea Competition 2014",
     "desc": "Boi:Da",
     "story": ""
   },
   {
     "date": "01.2010",
     "org": "Patent",
-    "award": "'Drivable road detection method and outdoor driving robot using the same algorithm' (No. 10-1000332)",
+    "award": "‘Drivable road detection method and outdoor driving robot using the same algorithm’ (No. 10-1000332)",
     "desc": "",
     "story": ""
   }

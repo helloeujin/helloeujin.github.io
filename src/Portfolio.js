@@ -1,41 +1,59 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./css/Portfolio.scss";
 import data from "./data/data.json";
-import { MedalIcon } from "./shared";
 
-const FEATURED_HED = "Drowning in plastic";
+const ALL = "All";
 
+// The first project in data.json is featured at the top; the rest fill the grid.
+const [featured, ...gridProjects] = data;
+
+// Filters come from the projects' tags, most common first. A project with
+// several tags appears under each of them.
+const tagCounts = {};
+gridProjects.forEach((p) =>
+  (p.tags || []).forEach((tag) => {
+    tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+  })
+);
 const FILTERS = [
-  { label: "All", match: () => true },
-  { label: "The Straits Times", match: (p) => p.outlet === "The Straits Times" },
-  {
-    label: "The Washington Post",
-    match: (p) => p.outlet === "The Washington Post",
-  },
-  {
-    label: "More",
-    match: (p) =>
-      p.outlet !== "The Straits Times" && p.outlet !== "The Washington Post",
-  },
+  ALL,
+  ...Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a]),
 ];
 
 const imgSrc = (img) => `${process.env.PUBLIC_URL}/${img}`;
-const isGold = (award) => /gold/i.test(award);
 
-const AwardPills = ({ awards }) =>
-  awards && awards.length ? (
-    <ul className="award-pills">
-      {awards.map((award) => (
-        <li
-          key={award}
-          className={isGold(award) ? "badge badge-gold" : "badge"}
-        >
-          {isGold(award) && <MedalIcon />}
-          {award}
-        </li>
-      ))}
-    </ul>
-  ) : null;
+// Silent clip for the featured project. It plays once and stops on its last
+// frame. Readers who ask for reduced motion get the poster frame instead.
+const FeaturedVideo = ({ project }) => {
+  const videoRef = useRef(null);
+  const [reduceMotion] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    // Set muted as a property too; some browsers only autoplay muted video.
+    video.muted = true;
+    video.play().catch(() => {});
+  }, []);
+
+  if (reduceMotion) {
+    return <img src={imgSrc(project.poster || project.img)} alt="" />;
+  }
+  return (
+    <video
+      ref={videoRef}
+      src={imgSrc(project.video)}
+      poster={project.poster ? imgSrc(project.poster) : undefined}
+      autoPlay
+      muted
+      playsInline
+      preload="auto"
+      aria-hidden="true"
+    />
+  );
+};
 
 const Featured = ({ project }) => (
   <a
@@ -44,18 +62,23 @@ const Featured = ({ project }) => (
     target="_blank"
     rel="noreferrer"
   >
-    <div className="media featured-media">
-      <img src={imgSrc(project.img)} alt="" />
+    <div
+      className={
+        project.video ? "media featured-media is-video" : "media featured-media"
+      }
+    >
+      {project.video ? (
+        <FeaturedVideo project={project} />
+      ) : (
+        <img src={imgSrc(project.img)} alt="" />
+      )}
     </div>
     <div className="featured-body">
       <p className="meta">
         Featured · {project.outlet} · {project.year}
       </p>
-      <h2 className="featured-title">
-        {project.hed} <span className="arrow">→</span>
-      </h2>
+      <h2 className="featured-title">{project.hed}</h2>
       <p className="featured-desc">{project.desc}</p>
-      <AwardPills awards={project.awards} />
     </div>
   </a>
 );
@@ -66,22 +89,19 @@ const Card = ({ project }) => (
       <img src={imgSrc(project.img)} alt="" loading="lazy" />
     </div>
     <p className="meta">
-      {[project.outlet, project.year, project.tag].filter(Boolean).join(" · ")}
+      {[project.outlet, project.year].filter(Boolean).join(" · ")}
     </p>
-    <h3 className="card-title">
-      {project.hed} <span className="arrow">→</span>
-    </h3>
+    <h3 className="card-title">{project.hed}</h3>
     <p className="card-desc">{project.desc}</p>
-    <AwardPills awards={project.awards} />
   </a>
 );
 
 const Portfolio = () => {
-  const [filter, setFilter] = useState(0);
-  const featured = data.find((p) => p.hed === FEATURED_HED);
-  const projects = data
-    .filter((p) => p !== featured)
-    .filter(FILTERS[filter].match);
+  const [filter, setFilter] = useState(ALL);
+  const projects =
+    filter === ALL
+      ? gridProjects
+      : gridProjects.filter((p) => (p.tags || []).includes(filter));
 
   return (
     <section className="work container" id="work">
@@ -89,16 +109,16 @@ const Portfolio = () => {
 
       <div className="work-head">
         <h2 className="section-title">Selected work</h2>
-        <div className="chips" role="group" aria-label="Filter by outlet">
-          {FILTERS.map((f, i) => (
+        <div className="chips" role="group" aria-label="Filter by type">
+          {FILTERS.map((f) => (
             <button
-              key={f.label}
+              key={f}
               type="button"
-              className={i === filter ? "chip active" : "chip"}
-              aria-pressed={i === filter}
-              onClick={() => setFilter(i)}
+              className={f === filter ? "chip active" : "chip"}
+              aria-pressed={f === filter}
+              onClick={() => setFilter(f)}
             >
-              {f.label}
+              {f}
             </button>
           ))}
         </div>

@@ -1,7 +1,46 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Matter from "matter-js";
 import data from "./data/data.json";
 import { EMAIL } from "./shared";
+
+// Copies the address instead of opening a mail app. Both labels share one
+// grid cell so the button keeps the email's width while "Copied" shows.
+const CopyEmailButton = () => {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef(null);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      // No clipboard access (old browser or blocked): fall back to mail app.
+      window.location.href = `mailto:${EMAIL}`;
+      return;
+    }
+    setCopied(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <button
+      type="button"
+      className="btn btn-primary copy-email"
+      onClick={copy}
+      aria-label={`Copy email address ${EMAIL}`}
+    >
+      <span className={copied ? "is-hidden" : undefined}>{EMAIL}</span>
+      <span className={copied ? undefined : "is-hidden"} aria-hidden="true">
+        Copied to clipboard
+      </span>
+      <span className="visually-hidden" role="status">
+        {copied ? "Email address copied" : ""}
+      </span>
+    </button>
+  );
+};
 
 const Footer = () => {
   const keywordsRef = useRef(null);
@@ -89,7 +128,7 @@ const Footer = () => {
 
   return (
     <footer className="footer">
-      <div className="container footer-top">
+      <div className="container footer-top" id="contact">
         <h2 className="footer-title">
           Have a story that needs data? Let’s talk.
         </h2>
@@ -97,9 +136,7 @@ const Footer = () => {
           I work with newsrooms and organizations through VisualPlot, a studio
           for data visualization and visual storytelling.
         </p>
-        <a className="btn btn-white" href={`mailto:${EMAIL}`}>
-          {EMAIL}
-        </a>
+        <CopyEmailButton />
       </div>
 
       <div className="footer-keywords" ref={keywordsRef}>
