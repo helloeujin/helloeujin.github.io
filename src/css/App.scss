@@ -271,7 +271,9 @@ a {
 
 /* FOOTER */
 .footer {
-  padding-top: $section-space;
+  // Extra room on top to balance the empty space the keyword pile leaves
+  // under the email button.
+  padding-top: calc(#{$section-space} + 70px);
   overflow: hidden;
 }
 .footer-top {
@@ -284,14 +286,26 @@ a {
   @include headline;
   font-size: clamp(36px, 5vw, 60px);
   max-width: 14em;
-  margin: 0;
+  margin: 0 0 32px;
+  // rough-notation positions the circle against this.
+  position: relative;
 }
-.footer-sub {
-  color: $grey;
-  font-size: 17px;
-  max-width: 34em;
-  margin: 20px 0 28px;
-  text-wrap: balance;
+// A circle can't follow a phrase across a line break.
+.footer-talk {
+  white-space: nowrap;
+}
+// On narrow screens "Let’s talk." gets its own line so the circle has room.
+.footer-break {
+  display: none;
+  @media (max-width: $width-sm) {
+    display: inline;
+  }
+}
+@media (max-width: $width-sm) {
+  // Room between the lines for the top of the circle.
+  .footer-title {
+    line-height: 1.3;
+  }
 }
 .footer-keywords {
   position: relative;

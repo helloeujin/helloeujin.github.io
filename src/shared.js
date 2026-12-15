@@ -3,10 +3,12 @@ import { RoughNotation } from "react-rough-notation";
 
 export const EMAIL = "hello@visual-plot.com";
 
-// $highlight-color (#6463eb) at 25% on white.
-const MARKER_COLOR = "#d8d8fa";
+// $highlight-color in css/Consts.scss, and the same at 25% on white for the
+// marker.
+export const HIGHLIGHT_COLOR = "#6463eb";
+export const MARKER_COLOR = "#d8d8fa";
 
-const prefersReducedMotion = () =>
+export const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // True once the element has scrolled into view.

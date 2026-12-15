@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import Matter from "matter-js";
+import { RoughNotation } from "react-rough-notation";
 import data from "./data/data.json";
-import { EMAIL } from "./shared";
+import {
+  EMAIL,
+  HIGHLIGHT_COLOR,
+  prefersReducedMotion,
+  useSeen,
+} from "./shared";
 
 // Copies the address instead of opening a mail app. Both labels share one
 // grid cell so the button keeps the email's width while "Copied" shows.
@@ -42,8 +48,24 @@ const CopyEmailButton = () => {
   );
 };
 
+// Padding around "Let’s talk." as [top, right, bottom, left], from the title's
+// font size. The ellipse is only as wide as the text at its middle, so it needs
+// extra room on the right to clear the period in the bottom corner.
+const circlePadding = (f) => [0.1 * f, 0.43 * f, 0.1 * f, 0.17 * f];
+
 const Footer = () => {
   const keywordsRef = useRef(null);
+  const topRef = useRef(null);
+  const topSeen = useSeen(topRef);
+  const titleRef = useRef(null);
+  // The title's font size in px once it is in view; null until then. The
+  // circle's padding scales with it.
+  const [titleSize, setTitleSize] = useState(null);
+
+  useEffect(() => {
+    if (!topSeen || !titleRef.current) return;
+    setTitleSize(parseFloat(getComputedStyle(titleRef.current).fontSize));
+  }, [topSeen]);
 
   useEffect(() => {
     const container = keywordsRef.current;
@@ -128,14 +150,23 @@ const Footer = () => {
 
   return (
     <footer className="footer">
-      <div className="container footer-top" id="contact">
-        <h2 className="footer-title">
-          Have a story that needs data? Let’s talk.
+      <div className="container footer-top" id="contact" ref={topRef}>
+        <h2 className="footer-title" ref={titleRef}>
+          Have a story? <br className="footer-break" />
+          {/* Hand-drawn circle, like the one in the hero. */}
+          <RoughNotation
+            type="circle"
+            show={titleSize !== null}
+            color={HIGHLIGHT_COLOR}
+            strokeWidth={3}
+            padding={circlePadding(titleSize || 0)}
+            iterations={2}
+            animationDuration={800}
+            animate={!prefersReducedMotion()}
+          >
+            <span className="footer-talk">Let’s talk.</span>
+          </RoughNotation>
         </h2>
-        <p className="footer-sub">
-          I work with newsrooms and organizations through VisualPlot, a studio
-          for data visualization and visual storytelling.
-        </p>
         <CopyEmailButton />
       </div>
 

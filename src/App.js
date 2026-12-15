@@ -6,9 +6,7 @@ import Portfolio from "./Portfolio";
 import ReactGA from "react-ga";
 import { useEffect, useRef, useState } from "react";
 import { RoughNotation } from "react-rough-notation";
-
-// $highlight-color in css/Consts.scss.
-const HIGHLIGHT_COLOR = "#6463eb";
+import { HIGHLIGHT_COLOR, prefersReducedMotion } from "./shared";
 
 const Nav = () => (
   <header className="nav">
@@ -69,9 +67,7 @@ const Hero = () => {
           padding={[-0.06 * f, 0.05 * f, -0.03 * f, 0.05 * f]}
           iterations={2}
           animationDuration={900}
-          animate={
-            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          }
+          animate={!prefersReducedMotion()}
         >
           <span className="hero-word">tell stories</span>
         </RoughNotation>{" "}
