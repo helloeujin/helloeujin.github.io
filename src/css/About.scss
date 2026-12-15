@@ -1,38 +1,98 @@
 @import "./Consts.scss";
 
+.about-band {
+  background: $warm;
+  margin-top: clamp(112px, 13vw, 176px);
+  padding: clamp(72px, 9vw, 120px) 0;
+}
+
 .about {
-  max-width: $pg-md;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 130px;
-  margin-bottom: 85px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 112px);
 
-  font-size: 20.5px;
-  // line-height: 31px;
-  line-height: 1.6em;
-  padding: 20px;
-  color: #111;
+  @media (max-width: $width-md) {
+    grid-template-columns: 1fr;
+  }
+}
 
-  @media (max-width: $width-sm) {
-    line-height: 27px;
+.about-bio {
+  .section-title {
+    margin-bottom: 28px;
+  }
+  p {
     font-size: 18px;
+    line-height: 1.65;
+    color: #333;
+    margin: 0 0 1.1em;
+    max-width: 36em;
+    text-wrap: pretty;
   }
-  @media (max-width: $width-xs) {
-    font-size: 17px;
-  }
-
   a {
-    // color: blue;
-    font-weight: 600;
-    color: #111;
-    text-decoration: none;
-    // border-bottom: 2px solid black;
+    color: $ink;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 0, 0, 0.25);
+    text-underline-offset: 3px;
+    &:hover {
+      text-decoration-color: $ink;
+    }
   }
-  a:hover {
-    color: $highlight-color;
-  }
+}
 
-  .highlight-text {
-    color: $highlight-color;
+.about-side {
+  padding-top: 8px;
+  @media (min-width: $width-md + 1) {
+    padding-top: 76px;
+  }
+}
+
+.experience {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 48px;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid $line;
+    &:last-child {
+      border-bottom: 1px solid $line;
+    }
+  }
+  a {
+    font-weight: 500;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  .exp-role {
+    display: block;
+    color: $grey;
+    font-size: 14px;
+  }
+  .exp-when {
+    flex: none;
+    color: $grey;
+    font-size: 13px;
+  }
+}
+
+.tool-pills {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid $line;
+    font-size: 14px;
   }
 }

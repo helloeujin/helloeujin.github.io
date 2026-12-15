@@ -5,21 +5,24 @@ import More from "./More";
 import Portfolio from "./Portfolio";
 import ReactGA from "react-ga";
 import { useEffect, useRef } from "react";
-import { RoughNotation, RoughNotationGroup } from "react-rough-notation";
 import Matter from "matter-js";
 import data from "./data/data.json";
+import { EMAIL, MedalIcon } from "./shared";
 
+/*
+ * A keyword pill falls from the top of the screen, lands on the name in the
+ * hero, bounces onto the "View work" button and then flies out of the
+ * viewport, so it never rests on top of the name.
+ */
 const IntroKeywordAnimation = () => {
   const tagRef = useRef(null);
 
   useEffect(() => {
     const tag = tagRef.current;
-    const name = document.querySelector(".intro-text .name");
-    const latestProject = document.querySelector(
-      ".project:first-child .project-content"
-    );
+    const name = document.querySelector(".hero .name");
+    const target = document.querySelector(".hero .btn-primary");
 
-    if (!tag || !name || !latestProject) return undefined;
+    if (!tag || !name || !target) return undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       tag.style.display = "none";
       return undefined;
@@ -27,11 +30,19 @@ const IntroKeywordAnimation = () => {
 
     const startAnimation = () => {
       const { Engine, Runner, Bodies, Body, Composite, Events } = Matter;
-      const nameRect = name.getBoundingClientRect();
-      const projectRect = latestProject.getBoundingClientRect();
+      // Page coordinates, so the pill stays in the hero if the reader scrolls.
+      const toPage = (r) => ({
+        left: r.left + window.scrollX,
+        top: r.top + window.scrollY,
+        width: r.width,
+        height: r.height,
+      });
+      const nameRect = toPage(name.getBoundingClientRect());
+      const targetRect = toPage(target.getBoundingClientRect());
       const tagRect = tag.getBoundingClientRect();
-      const nameX = nameRect.left + nameRect.width * 0.72;
-      const projectX = projectRect.left + projectRect.width / 2;
+      const nameX = nameRect.left + nameRect.width * 0.6;
+      const targetX = targetRect.left + targetRect.width / 2;
+      const pageBottom = document.documentElement.scrollHeight;
       const engine = Engine.create();
       const runner = Runner.create();
 
@@ -39,7 +50,7 @@ const IntroKeywordAnimation = () => {
 
       const tagBody = Bodies.rectangle(
         nameX,
-        -tagRect.height,
+        window.scrollY - tagRect.height,
         tagRect.width,
         tagRect.height,
         {
@@ -52,53 +63,50 @@ const IntroKeywordAnimation = () => {
       );
       const namePlatform = Bodies.rectangle(
         nameX,
-        nameRect.top + 4,
-        nameRect.width * 0.55,
+        nameRect.top + 2,
+        Math.max(nameRect.width, 120),
         8,
         { isStatic: true, label: "name-platform" }
       );
-      const projectPlatform = Bodies.rectangle(
-        projectX,
-        projectRect.top + 4,
-        projectRect.width,
+      const targetPlatform = Bodies.rectangle(
+        targetX,
+        targetRect.top + 2,
+        targetRect.width + 40,
         8,
-        { isStatic: true, label: "project-platform" }
+        { isStatic: true, label: "target-platform" }
       );
 
       tag.style.visibility = "visible";
-      Composite.add(engine.world, [tagBody, namePlatform, projectPlatform]);
+      Composite.add(engine.world, [tagBody, namePlatform, targetPlatform]);
 
       let phase = 0;
-      let nameHighlightTimer;
+      const timers = [];
+      const flash = (el) => {
+        el.classList.add("impact-highlight");
+        timers.push(
+          setTimeout(() => el.classList.remove("impact-highlight"), 700)
+        );
+      };
+
       const handleCollision = (event) => {
         event.pairs.forEach(({ bodyA, bodyB }) => {
           const labels = [bodyA.label, bodyB.label];
+          if (!labels.includes("intro-keyword")) return;
 
-          if (
-            phase === 0 &&
-            labels.includes("intro-keyword") &&
-            labels.includes("name-platform")
-          ) {
+          if (phase === 0 && labels.includes("name-platform")) {
             phase = 1;
             Composite.remove(engine.world, namePlatform);
-            name.classList.add("impact-highlight");
-            nameHighlightTimer = setTimeout(() => {
-              name.classList.remove("impact-highlight");
-            }, 700);
+            flash(name);
             Body.setVelocity(tagBody, {
-              x: (projectX - tagBody.position.x) / 95,
+              x: (targetX - tagBody.position.x) / 60,
               y: -6.5,
             });
             Body.setAngularVelocity(tagBody, 0.025);
-          } else if (
-            phase === 1 &&
-            labels.includes("intro-keyword") &&
-            labels.includes("project-platform")
-          ) {
+          } else if (phase === 1 && labels.includes("target-platform")) {
             phase = 2;
-            Composite.remove(engine.world, projectPlatform);
-            window.dispatchEvent(new Event("portfolio:open-latest"));
-            Body.setVelocity(tagBody, { x: -10, y: -6.5 });
+            Composite.remove(engine.world, targetPlatform);
+            flash(target);
+            Body.setVelocity(tagBody, { x: -11, y: -6.5 });
             Body.setAngularVelocity(tagBody, -0.05);
           }
         });
@@ -107,8 +115,12 @@ const IntroKeywordAnimation = () => {
       const syncTag = () => {
         tag.style.transform = `translate(${tagBody.position.x}px, ${tagBody.position.y}px) translate(-50%, -50%) rotate(${tagBody.angle}rad)`;
 
-        if (phase === 2 && tagBody.position.x < -tagRect.width) {
+        const offscreen =
+          tagBody.position.x < -tagRect.width ||
+          tagBody.position.y > pageBottom;
+        if (offscreen) {
           tag.style.visibility = "hidden";
+          Runner.stop(runner);
         }
       };
 
@@ -117,8 +129,9 @@ const IntroKeywordAnimation = () => {
       Runner.run(runner, engine);
 
       return () => {
-        clearTimeout(nameHighlightTimer);
+        timers.forEach(clearTimeout);
         name.classList.remove("impact-highlight");
+        target.classList.remove("impact-highlight");
         Events.off(engine, "collisionStart", handleCollision);
         Events.off(engine, "afterUpdate", syncTag);
         Runner.stop(runner);
@@ -128,9 +141,18 @@ const IntroKeywordAnimation = () => {
     };
 
     let stopAnimation;
-    const frame = requestAnimationFrame(() => {
-      stopAnimation = startAnimation();
-    });
+    let frame;
+    const begin = () => {
+      frame = requestAnimationFrame(() => {
+        stopAnimation = startAnimation();
+      });
+    };
+    // Wait for web fonts so the measured positions are final.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(begin);
+    } else {
+      begin();
+    }
 
     return () => {
       cancelAnimationFrame(frame);
@@ -145,6 +167,52 @@ const IntroKeywordAnimation = () => {
   );
 };
 
+const Nav = () => (
+  <header className="nav">
+    <div className="nav-inner">
+      <a className="nav-name" href="#top">
+        Youjin Shin
+      </a>
+      <nav className="nav-links" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#awards">Awards</a>
+        <a href="#talks">Talks</a>
+      </nav>
+      <a className="btn btn-primary btn-small" href={`mailto:${EMAIL}`}>
+        Email me
+      </a>
+    </div>
+  </header>
+);
+
+const Hero = () => (
+  <section className="hero container" id="top">
+    <p className="eyebrow">
+      <span className="name">Youjin Shin</span> · Visual journalist and
+      developer
+    </p>
+    <h1>I design, code and tell stories with data.</h1>
+    <p className="hero-sub">
+      Data visualization and interactive stories at The Straits Times, and
+      founder of VisualPlot, a data visualization studio. Previously at The
+      Washington Post, The Wall Street Journal and MIT Senseable City Lab.
+    </p>
+    <div className="badge badge-gold hero-badge">
+      <MedalIcon />
+      2026 Society for News Design Gold · Art Direction Portfolio
+    </div>
+    <div className="hero-actions">
+      <a className="btn btn-primary" href="#work">
+        View work
+      </a>
+      <a className="btn btn-light" href={`mailto:${EMAIL}`}>
+        Get in touch
+      </a>
+    </div>
+  </section>
+);
+
 function App() {
   const TRACKING_ID = process.env.REACT_APP_TRACKING_ID;
   ReactGA.initialize(TRACKING_ID);
@@ -155,20 +223,14 @@ function App() {
 
   return (
     <>
-      <div className="intro-text">
-        <span className="name">Hello! I'm Youjin Shin.</span>
-        <br /> I design, code and tell stories with data.
-        {/* <br /> I turn data into interactive stories. */}
-      </div>
-
-      <IntroKeywordAnimation />
-
-      <Portfolio />
-
-      <About />
-
-      <More />
-
+      <Nav />
+      <main>
+        <Hero />
+        <IntroKeywordAnimation />
+        <Portfolio />
+        <About />
+        <More />
+      </main>
       <Footer />
     </>
   );

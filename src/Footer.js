@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import Matter from "matter-js";
 import data from "./data/data.json";
+import { EMAIL } from "./shared";
 
 const Footer = () => {
   const keywordsRef = useRef(null);
@@ -87,24 +88,20 @@ const Footer = () => {
   }, []);
 
   return (
-    <div className="footer">
-      <div className="footer-social">
-        <div className="social">
-          <a href="https://www.linkedin.com/in/youjins/" target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-        </div>
-        <div className="social">
-          <a href="https://twitter.com/helloeujin" target="_blank" rel="noreferrer">
-            Twitter
-          </a>
-        </div>
-        <div className="social">
-          <a href="https://www.instagram.com/youjin.info" target="_blank" rel="noreferrer">
-            Instagram
-          </a>
-        </div>
+    <footer className="footer">
+      <div className="container footer-top">
+        <h2 className="footer-title">
+          Have a story that needs data? Let’s talk.
+        </h2>
+        <p className="footer-sub">
+          I work with newsrooms and organizations through VisualPlot, a studio
+          for data visualization and visual storytelling.
+        </p>
+        <a className="btn btn-white" href={`mailto:${EMAIL}`}>
+          {EMAIL}
+        </a>
       </div>
+
       <div className="footer-keywords" ref={keywordsRef}>
         {data.map((project) => (
           <a
@@ -118,7 +115,25 @@ const Footer = () => {
           </a>
         ))}
       </div>
-    </div>
+
+      <div className="container footer-bottom">
+        <span>© 2026 Youjin Shin</span>
+        <nav className="footer-links" aria-label="Social">
+          <a href="https://observablehq.com/@helloeujin" target="_blank" rel="noreferrer">
+            Observable
+          </a>
+          <a href="https://www.linkedin.com/in/youjins/" target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          <a href="https://x.com/helloeujin" target="_blank" rel="noreferrer">
+            X
+          </a>
+          <a href="https://www.instagram.com/youjin.info" target="_blank" rel="noreferrer">
+            Instagram
+          </a>
+        </nav>
+      </div>
+    </footer>
   );
 };
 

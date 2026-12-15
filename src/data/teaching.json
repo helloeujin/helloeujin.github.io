@@ -2,116 +2,139 @@
   {
     "date": "04.2026",
     "school": "KDI school",
-    "desc": "Speaker at GDLN about Data Visualization for Decision Making"
+    "desc": "Speaker at GDLN about Data Visualization for Decision Making",
+    "type": "talk"
   },
   {
     "date": "11.2025",
     "school": "KDI school",
-    "desc": "Workshop about data visualization and visusal storytelling"
+    "desc": "Workshop about data visualization and visual storytelling",
+    "type": "teaching"
   },
   {
     "date": "08.2024",
     "school": "ARC-HEST(Architecture for Human Environment with Smart Technologies)",
-    "desc": "Guest lecturer and reviewer on data visualization practices"
+    "desc": "Guest lecturer and reviewer on data visualization practices",
+    "type": "teaching"
   },
   {
     "date": "04.2024",
     "school": "Korea University",
-    "desc": "Speaker at the Graduate School of Mechanical Engineering Seminar"
+    "desc": "Speaker at the Graduate School of Mechanical Engineering Seminar",
+    "type": "talk"
   },
   {
     "date": "04.2024",
     "school": "University of Massachusetts Amherst",
-    "desc": "Guest lecturer in the Department of Communication on Visual Journalism'"
+    "desc": "Guest lecturer in the Department of Communication on Visual Journalism",
+    "type": "teaching"
   },
   {
     "date": "03.2024",
     "school": "Ewha University",
-    "desc": "Lecturer teaching Data Visualization in the Department of Architecture"
+    "desc": "Lecturer teaching Data Visualization in the Department of Architecture",
+    "type": "teaching"
   },
   {
     "date": "03.2023",
     "school": "City University of New York",
-    "desc": "Guest lecturer in ‘LGBTQ inclusive design"
+    "desc": "Guest lecturer in ‘LGBTQ inclusive design’",
+    "type": "teaching"
   },
   {
     "date": "02.2023",
     "school": "Data Literacy Journalism Conference",
-    "desc": "Speaker presenting ‘Why diversity matters in Visual Journalism’"
+    "desc": "Speaker presenting ‘Why diversity matters in Visual Journalism’",
+    "type": "talk"
   },
   {
     "date": "11.2022",
     "school": "Data Journalism Korea Conference",
-    "desc": "Invited to panel discussion about ‘Data Journalism Reboot’"
+    "desc": "Invited to panel discussion about ‘Data Journalism Reboot’",
+    "type": "talk"
   },
   {
     "date": "10.2022",
     "school": "Harvard University",
-    "desc": "Guest reviewer of data visualization projects for Collaborative Design Engineering Studio class in Design Engineering"
+    "desc": "Guest reviewer of data visualization projects for Collaborative Design Engineering Studio class in Design Engineering",
+    "type": "teaching"
   },
   {
     "date": "10.2022",
     "school": "Ewha University",
-    "desc": "Lecturer teaching Visual Storytelling class"
+    "desc": "Lecturer teaching Visual Storytelling class",
+    "type": "teaching"
   },
   {
     "date": "03.2022",
     "school": "University of Michigan",
-    "desc": "Guest lecturer in 'Visual Representation and Communication' class"
+    "desc": "Guest lecturer in ‘Visual Representation and Communication’ class",
+    "type": "teaching"
   },
   {
     "date": "10.2021",
     "school": "Harvard University",
-    "desc": "Guest reviewer of data visualization projects for Collaborative Design Engineering Studio class in Design Engineering"
-  },
-  {
-    "date": "04.2021",
-    "school": "Seoul University",
-    "desc": "Guest lecturer in ‘Visualization’ class under the Department of Communication"
-  },
-  {
-    "date": "10.2020",
-    "school": "Data Journalism Korea Conference",
-    "desc": "Speaker presenting Visual Journalism on Coronavirus"
+    "desc": "Guest reviewer of data visualization projects for Collaborative Design Engineering Studio class in Design Engineering",
+    "type": "teaching"
   },
   {
     "date": "10.2021",
     "school": "New York University",
-    "desc": "Adjunct Professor teaching 'Visual Journalism' class"
+    "desc": "Adjunct Professor teaching ‘Visual Journalism’ class",
+    "type": "teaching"
+  },
+  {
+    "date": "04.2021",
+    "school": "Seoul University",
+    "desc": "Guest lecturer in ‘Visualization’ class under the Department of Communication",
+    "type": "teaching"
+  },
+  {
+    "date": "10.2020",
+    "school": "Data Journalism Korea Conference",
+    "desc": "Speaker presenting Visual Journalism on Coronavirus",
+    "type": "talk"
   },
   {
     "date": "02.2019",
     "school": "Columbia University",
-    "desc": "Guest lecturer in 'Theory and Programming of Interactive Media' class at Teachers College"
+    "desc": "Guest lecturer in ‘Theory and Programming of Interactive Media’ class at Teachers College",
+    "type": "teaching"
   },
   {
     "date": "11.2017",
     "school": "Korea Institute of Science and Technology",
-    "desc": "Seminar about ‘How to make data easy and interesting’"
+    "desc": "Seminar about ‘How to make data easy and interesting’",
+    "type": "talk"
   },
   {
     "date": "10.2017",
     "school": "New York University",
-    "desc": "Guest lecturer in 'Visual Language’ class"
+    "desc": "Guest lecturer in ‘Visual Language’ class",
+    "type": "teaching"
   },
   {
     "date": "04.2015",
     "school": "MIT",
-    "desc": "‘Data visualization using D3’ workshop at MIT CodeKitchen"
+    "desc": "‘Data visualization using D3’ workshop at MIT CodeKitchen",
+    "type": "teaching"
   },
   {
     "date": "11.2014",
     "school": "New York University",
-    "desc": "Guest lecturer in ‘Frugal Innovation’ class"
+    "desc": "Guest lecturer in ‘Frugal Innovation’ class",
+    "type": "teaching"
   },
   {
     "date": "06.2014",
     "school": "World Science Hack Festival",
-    "desc": "Speaker at the Citizen Science Explorer Program"
+    "desc": "Speaker at the Citizen Science Explorer Program",
+    "type": "talk"
   },
   {
     "date": "04.2013",
     "school": "MIT",
-    "desc": "Guest lecturer in ‘Water and Sanitation Infrastructure in Developing Countries’ class"
+    "desc": "Guest lecturer in ‘Water and Sanitation Infrastructure in Developing Countries’ class",
+    "type": "teaching"
   }
 ]

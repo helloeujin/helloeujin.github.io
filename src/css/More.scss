@@ -1,100 +1,113 @@
 @import "./Consts.scss";
 
-.more {
-  // max-width: $width-sm;
-  max-width: $pg-md;
-  margin: 12px auto 12px auto;
-  padding: 20px;
-}
-
-.moreHed {
-  font-size: 35.5px;
-
-  cursor: pointer;
-  @extend .selection-disabled;
-
-  @media (max-width: $width-sm) {
-    font-size: 34px;
+.awards,
+.talks {
+  margin-top: clamp(96px, 11vw, 144px);
+  .section-title {
+    margin-bottom: 40px;
   }
 }
-.moreHed:hover {
-  color: $highlight-color;
-  .arrow {
-    // margin-left: 10px;
-    transition: all 0.1s;
-  }
-}
-.arrow {
-  transform: rotate(0deg);
-  display: inline-block;
-  transition: transform 0.3s;
-}
-.rotateArrow {
-  transform: rotate(90deg);
-}
 
-.moreDesc {
-  font-size: 16px;
-  margin-top: 30px;
-  margin-bottom: 0px;
-  line-height: 1.45em;
-
+.year-group {
   display: grid;
-  grid-template-rows: 0fr;
-  vertical-align: top;
-  transition:
-    grid-template-rows 0.3s,
-    opacity 0.3s;
-  opacity: 0;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px;
+  padding: 28px 0;
+  border-top: 1px solid $line;
 
-  > .descHed {
-    overflow: hidden;
-    min-height: 0;
+  @media (max-width: $width-md) {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
+}
+.year {
+  font-family: $font-head;
+  font-size: clamp(32px, 3.4vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.award-rows {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.award-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 9px 0;
+  font-size: 15px;
+  line-height: 1.45;
 
-  @media (max-width: $width-sm) {
-    font-size: 15px;
+  strong {
+    font-weight: 600;
   }
-
-  .tags {
-    font-size: 14px;
-    padding: 2px 10px;
-    border: 1px solid #333;
-    border-radius: 20px;
-    margin-right: 4px;
-    margin-left: 4px;
-    @media (max-width: $width-sm) {
-      font-size: 13px;
+  .award-org {
+    color: $grey;
+  }
+  .award-work {
+    flex: none;
+    max-width: 40%;
+    text-align: right;
+    color: $grey;
+  }
+  &.gold {
+    strong,
+    .award-org,
+    .award-work {
+      color: $gold;
     }
   }
-  .honor {
-    margin-bottom: 18px;
+
+  @media (max-width: $width-sm) {
+    flex-direction: column;
+    gap: 2px;
+    .award-work {
+      max-width: none;
+      text-align: left;
+      font-size: 14px;
+    }
   }
-  .date {
-    font-weight: bold;
+}
+.toggle {
+  margin-top: 24px;
+}
+
+.talk-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  @media (max-width: $width-md) {
+    grid-template-columns: 1fr;
+  }
+}
+.talk-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid $line;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .talk-date {
+    color: $grey;
     font-size: 13px;
-    margin-right: 12px;
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
   }
-  .story {
-    color: #aaa;
+  strong {
+    font-weight: 600;
   }
-}
-
-.moreDescMore {
-  line-height: 1.8em;
-}
-
-.showSkills,
-.showHonors,
-.showTeaching {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.showHonors > .descHed {
-  padding-bottom: 60px;
-}
-
-.showSkills > .descHed {
-  padding-bottom: 60px;
+  p {
+    margin: 2px 0 0;
+    color: $grey;
+  }
 }
