@@ -146,10 +146,10 @@ a {
   }
 }
 .btn-light {
-  background: #f2f2f2;
+  background: $fill;
   color: $ink;
   &:hover {
-    background: #e6e6e6;
+    background: $fill-hover;
   }
 }
 
@@ -162,6 +162,12 @@ a {
   .is-hidden {
     visibility: hidden;
   }
+}
+
+// Text inside a Marker (shared.js) paints above the highlight's SVG, which
+// is positioned.
+.marker-text {
+  position: relative;
 }
 
 .visually-hidden {
@@ -240,12 +246,6 @@ a {
   padding-top: clamp(72px, 11vw, 140px);
   padding-bottom: clamp(56px, 8vw, 96px);
 
-  .hero-key {
-    transition: color 180ms ease;
-    &.impact-highlight {
-      color: $highlight-color;
-    }
-  }
   text-align: center;
 
   h1 {
@@ -253,6 +253,13 @@ a {
     font-size: clamp(48px, 7vw, 84px);
     max-width: 13em;
     margin: 0 auto;
+    // rough-notation positions its mark against this.
+    position: relative;
+  }
+  // A circle can't follow a phrase across a line break, so "tell stories"
+  // stays on one line.
+  .hero-word {
+    white-space: nowrap;
   }
 }
 .hero-greeting {
@@ -261,26 +268,6 @@ a {
   color: $grey;
 }
 
-/* INTRO KEYWORD */
-.intro-keyword-tag {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 30;
-  visibility: hidden;
-  padding: 8px 18px;
-  border: 1.5px solid $ink;
-  border-radius: 999px;
-  color: $ink;
-  background: #fff;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-  will-change: transform;
-}
 
 /* FOOTER */
 .footer {
@@ -320,12 +307,14 @@ a {
   position: absolute;
   top: 0;
   left: 0;
-  padding: 8px 18px;
-  border: 1.5px solid $ink;
+  padding: 9px 18px;
   border-radius: 999px;
   color: $ink;
-  background: #fff;
-  font-size: 22px;
+  background: $fill;
+  // No outline: a faint shadow keeps stacked pills apart without the
+  // tangle of crossing borders.
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.03);
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
@@ -334,14 +323,21 @@ a {
   opacity: 0;
   user-select: none;
   will-change: transform;
-  transition: background-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease,
+    box-shadow 200ms ease;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     background: $ink;
     color: #fff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  }
+  &:focus-visible {
+    outline: 2px solid $highlight-color;
+    outline-offset: 3px;
   }
   @media (max-width: $width-lg) {
-    font-size: 18px;
+    font-size: 16px;
   }
 }
 .footer-bottom {
@@ -351,7 +347,6 @@ a {
   gap: 16px;
   padding-top: 24px;
   padding-bottom: 32px;
-  border-top: 1px solid $line;
   font-size: 14px;
   color: $grey;
 }

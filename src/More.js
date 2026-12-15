@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./css/More.scss";
 import honorsData from "./data/honors.json";
 import projectsData from "./data/fulldata.json";
 import teachingData from "./data/teaching.json";
+import { Marker, useSeen } from "./shared";
 
 const projectUrl = Object.fromEntries(projectsData.map((p) => [p.hed, p.url]));
 
@@ -38,6 +39,10 @@ const AwardWork = ({ honor }) => {
 
 const VISIBLE_YEARS = 2;
 
+// Gold awards get a marker highlight; set "highlight": true or false on an
+// honor to override.
+const isHighlight = (h) => h.highlight ?? /^gold\b/i.test(h.award);
+
 const groupByYear = (items) => {
   const groups = [];
   items.forEach((item) => {
@@ -56,13 +61,15 @@ const Awards = () => {
   const [showAll, setShowAll] = useState(false);
   const groups = groupByYear(honorsData);
   const visible = showAll ? groups : groups.slice(0, VISIBLE_YEARS);
+  const listRef = useRef(null);
+  const seen = useSeen(listRef);
 
   return (
     <section className="band" id="awards">
       <div className="container awards">
         <h2 className="section-title">Awards</h2>
 
-        <div className="year-groups">
+        <div className="year-groups" ref={listRef}>
           {visible.map((group) => (
             <div className="year-group" key={group.year}>
               <div className="year">{group.year}</div>
@@ -70,7 +77,13 @@ const Awards = () => {
                 {group.items.map((h, i) => (
                   <li className="award-row" key={group.year + i}>
                     <div className="award-main">
-                      <strong>{h.award}</strong>
+                      {isHighlight(h) ? (
+                        <Marker show={seen}>
+                          <strong>{h.award}</strong>
+                        </Marker>
+                      ) : (
+                        <strong>{h.award}</strong>
+                      )}
                       <span className="award-org">
                         {" "}
                         · {h.org}

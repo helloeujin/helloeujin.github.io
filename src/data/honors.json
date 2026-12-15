@@ -9,7 +9,7 @@
   {
     "date": "05.2026",
     "org": "Society for News Design",
-    "award": "Gold",
+    "award": "Gold in Art Direction",
     "desc": "Art Direction Portfolio (Multiplatform)",
     "story": "Individual portfolio",
     "url": "https://archive.snd.org/entries/af-32187"
@@ -110,7 +110,8 @@
     "award": "Silver",
     "desc": "The Washington Post Graphics Portfolio",
     "story": "Bloomberg",
-    "project": "What Bloomberg’s half-billion dollars in campaign spending would cost you on your budget"
+    "project": "What Bloomberg’s half-billion dollars in campaign spending would cost you on your budget",
+    "highlight": true
   },
   {
     "date": "06.2021",
@@ -126,7 +127,8 @@
     "award": "Silver",
     "desc": "The Washington Post Graphics Portfolio",
     "story": "Bloomberg",
-    "project": "What Bloomberg’s half-billion dollars in campaign spending would cost you on your budget"
+    "project": "What Bloomberg’s half-billion dollars in campaign spending would cost you on your budget",
+    "highlight": true
   },
   {
     "date": "02.2021",
@@ -157,7 +159,8 @@
     "award": "Silver",
     "desc": "The Washington Post Graphics Portfolio",
     "story": "Autonomous car",
-    "project": "How does an autonomous car work? Not so great."
+    "project": "How does an autonomous car work? Not so great.",
+    "highlight": true
   },
   {
     "date": "02.2020",
@@ -189,7 +192,8 @@
         "story": "Air traffic",
         "project": "Gridlock in the sky"
       }
-    ]
+    ],
+    "highlight": true
   },
   {
     "date": "02.2019",
@@ -237,7 +241,8 @@
     "award": "Data Visualisation of the Year",
     "desc": "",
     "story": "Coming to America",
-    "url": "https://www.wsj.com/graphics/coming-to-america/"
+    "url": "https://www.wsj.com/graphics/coming-to-america/",
+    "highlight": true
   },
   {
     "date": "04.2018",
@@ -273,14 +278,14 @@
   {
     "date": "04.2014",
     "org": "MIT IDEAS Global Challenge",
-    "award": "Grant recipient",
+    "award": "MIT Grant recipient",
     "desc": "",
     "story": ""
   },
   {
     "date": "01.2014",
     "org": "Harvard i-lab Venture Incubation Program",
-    "award": "Resident, Spring 2014",
+    "award": "Harvard Resident, Spring 2014",
     "desc": "",
     "story": ""
   },

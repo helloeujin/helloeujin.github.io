@@ -31,15 +31,6 @@
   text-decoration: none;
   color: inherit;
 
-  // Nudged when the intro keyword pill bounces off it (see App.js).
-  .featured-media {
-    transition: transform 220ms ease, box-shadow 320ms ease;
-    &.impact-highlight {
-      transform: translate3d(0, 4px, 0);
-      box-shadow: 0 0 0 4px rgba($highlight-color, 0.35);
-    }
-  }
-
   .featured-media {
     aspect-ratio: 16 / 7;
     border-radius: $radius-lg;
