@@ -131,7 +131,8 @@ a {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    color 160ms ease;
 
   &:focus-visible {
     outline: 2px solid $highlight-color;
@@ -151,10 +152,13 @@ a {
   }
 }
 .btn-light {
-  background: $fill;
+  background: #fff;
+  border: 1px solid #333;
   color: $ink;
   &:hover {
-    background: $fill-hover;
+    background: $ink;
+    border-color: $ink;
+    color: #fff;
   }
 }
 
@@ -241,6 +245,10 @@ a {
   }
 }
 .nav .btn {
+  // Whole-pixel width: the text alone gives a fractional width, which puts
+  // the left edge of the 1px border between pixels and blurs it.
+  width: 84px;
+  padding: 0;
   @media (max-width: $width-sm) {
     margin-left: auto;
   }
@@ -285,7 +293,6 @@ a {
   font-size: 17px;
   color: $grey;
 }
-
 
 /* FOOTER */
 .footer {
@@ -354,7 +361,9 @@ a {
   opacity: 0;
   user-select: none;
   will-change: transform;
-  transition: background-color 140ms ease, color 140ms ease;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
 
   &:hover,
   &:focus-visible {
