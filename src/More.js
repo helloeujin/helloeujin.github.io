@@ -113,13 +113,31 @@ const Awards = () => {
   );
 };
 
+// Rows whose school name gets a marker highlight: every Harvard row, and the
+// NYU row for the adjunct professorship.
+const isHighlightRow = (t) =>
+  t.school === "Harvard University" ||
+  (t.school === "New York University" && t.desc.includes("Adjunct Professor"));
+
+// Drawn when its row scrolls into view, since the lists are long.
+const School = ({ item }) => {
+  const ref = useRef(null);
+  const seen = useSeen(ref);
+  if (!isHighlightRow(item)) return <strong>{item.school}</strong>;
+  return (
+    <strong ref={ref}>
+      <Marker show={seen}>{item.school}</Marker>
+    </strong>
+  );
+};
+
 const TalkList = ({ items }) => (
   <ul className="talk-list">
     {items.map((t, i) => (
       <li key={t.date + i}>
         <span className="talk-date">{t.date}</span>
         <div>
-          <strong>{t.school}</strong>
+          <School item={t} />
           <p>{t.desc}</p>
         </div>
       </li>
@@ -134,9 +152,7 @@ const Talks = () => (
       <div className="talk-columns">
         <div>
           <h3 className="side-title">Teaching</h3>
-          <TalkList
-            items={teachingData.filter((t) => t.type === "teaching")}
-          />
+          <TalkList items={teachingData.filter((t) => t.type === "teaching")} />
         </div>
         <div>
           <h3 className="side-title">Talks</h3>

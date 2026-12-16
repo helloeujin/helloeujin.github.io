@@ -126,7 +126,11 @@ const About = () => {
           </ul>
 
           <h3 className="side-title">Tools</h3>
-          <p className="tools">{TOOLS.join(", ")}</p>
+          <ul className="tools">
+            {TOOLS.map((tool) => (
+              <li key={tool}>{tool}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

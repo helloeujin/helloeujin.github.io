@@ -65,6 +65,11 @@ a {
   @include headline;
   font-size: clamp(32px, 4vw, 44px);
   margin: 0;
+  // A full stop in the accent colour, like the hero and footer sentences.
+  &::after {
+    content: ".";
+    color: $highlight-color;
+  }
 }
 
 .side-title {
@@ -256,6 +261,19 @@ a {
     // rough-notation positions its mark against this.
     position: relative;
   }
+  // rough-notation fills the element's whole box for a highlight, which on
+  // a headline this size is a solid block. An inline-block with a small
+  // line-height shrinks that box to the lower part of the letters, like a
+  // marker stroke, without moving the text.
+  .hero-marker {
+    display: inline-block;
+    line-height: 0.4em;
+    padding-bottom: 0.25em;
+  }
+  // Paints above the marker's SVG, which is positioned.
+  .hero-marker-text {
+    position: relative;
+  }
   // A circle can't follow a phrase across a line break, so "tell stories"
   // stays on one line.
   .hero-word {
@@ -323,11 +341,10 @@ a {
   left: 0;
   padding: 9px 18px;
   border-radius: 999px;
-  color: $ink;
-  background: $fill;
-  // No outline: a faint shadow keeps stacked pills apart without the
-  // tangle of crossing borders.
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.03);
+  // A soft purple tint with no outline, so stacked pills stay tidy; filled
+  // in the accent colour on hover. $link-color text is 4.5:1 on the tint.
+  color: $link-color;
+  background: $tag-tint;
   font-size: 18px;
   font-weight: 500;
   line-height: 1.2;
@@ -337,14 +354,12 @@ a {
   opacity: 0;
   user-select: none;
   will-change: transform;
-  transition: background-color 140ms ease, color 140ms ease,
-    box-shadow 200ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 
   &:hover,
   &:focus-visible {
-    background: $ink;
+    background: $highlight-color;
     color: #fff;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
   }
   &:focus-visible {
     outline: 2px solid $highlight-color;

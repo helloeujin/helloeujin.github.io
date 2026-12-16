@@ -22,13 +22,16 @@
     max-width: 36em;
     text-wrap: pretty;
   }
+  // Links are purple with no underline; it appears on hover and focus.
   a {
-    color: $ink;
+    color: $link-color;
     text-decoration: underline;
-    text-decoration-color: rgba(0, 0, 0, 0.25);
+    text-decoration-color: transparent;
     text-underline-offset: 3px;
-    &:hover {
-      text-decoration-color: $ink;
+    transition: text-decoration-color 150ms ease;
+    &:hover,
+    &:focus-visible {
+      text-decoration-color: currentColor;
     }
   }
 }
@@ -75,9 +78,23 @@
   }
 }
 
+// White chips on the grey band. Not links, so no hover state, unlike the
+// footer's keyword pills.
 .tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
   margin: 0;
-  font-size: 15px;
-  line-height: 1.7;
-  color: #333;
+  padding: 0;
+
+  li {
+    padding: 5px 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #333;
+  }
 }

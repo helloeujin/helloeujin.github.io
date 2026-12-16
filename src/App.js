@@ -6,7 +6,7 @@ import Portfolio from "./Portfolio";
 import ReactGA from "react-ga";
 import { useEffect, useRef, useState } from "react";
 import { RoughNotation } from "react-rough-notation";
-import { HIGHLIGHT_COLOR, prefersReducedMotion } from "./shared";
+import { HIGHLIGHT_COLOR, MARKER_COLOR, prefersReducedMotion } from "./shared";
 
 const Nav = () => (
   <header className="nav">
@@ -71,7 +71,19 @@ const Hero = () => {
         >
           <span className="hero-word">tell stories</span>
         </RoughNotation>{" "}
-        with data.
+        with {/* Marker on "data", drawn once the circle is done. */}
+        <RoughNotation
+          type="highlight"
+          className="hero-marker"
+          show={fontSize !== null}
+          color={MARKER_COLOR}
+          iterations={2}
+          animationDelay={900}
+          animationDuration={700}
+          animate={!prefersReducedMotion()}
+        >
+          <span className="hero-marker-text">data</span>
+        </RoughNotation>
       </h1>
       <p className="hero-greeting">
         Hello, I’m Youjin Shin. Nice to meet you :)
