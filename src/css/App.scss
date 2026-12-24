@@ -66,9 +66,16 @@ a {
   font-size: clamp(32px, 4vw, 44px);
   margin: 0;
   // A full stop in the accent colour, like the hero and footer sentences.
+  // Drawn as a circle rather than a "." so it can be bigger than the font's
+  // period; sized in em so it scales with the title.
   &::after {
-    content: ".";
-    color: $highlight-color;
+    content: "";
+    display: inline-block;
+    width: 0.17em;
+    height: 0.17em;
+    margin-left: 0.07em;
+    border-radius: 50%;
+    background: $highlight-color;
   }
 }
 
@@ -208,11 +215,8 @@ a {
   gap: 32px;
 
   @media (max-width: $width-sm) {
-    padding: 10px $gutter-s;
-    height: auto;
-    flex-wrap: wrap;
-    row-gap: 6px;
-    column-gap: 16px;
+    padding: 0 $gutter-s;
+    height: 56px;
   }
 }
 .nav-name {
@@ -222,25 +226,22 @@ a {
   letter-spacing: -0.02em;
   text-decoration: none;
 }
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-left: auto;
+}
 .nav-links {
   display: flex;
   gap: 28px;
-  margin-right: auto;
   a {
     font-size: 15px;
-    color: $grey;
+    color: $ink;
     text-decoration: none;
     transition: color 140ms ease;
     &:hover {
-      color: $ink;
-    }
-  }
-  @media (max-width: $width-sm) {
-    order: 3;
-    width: 100%;
-    gap: 20px;
-    a {
-      font-size: 14px;
+      color: $grey;
     }
   }
 }
@@ -249,8 +250,92 @@ a {
   // the left edge of the 1px border between pixels and blurs it.
   width: 84px;
   padding: 0;
-  @media (max-width: $width-sm) {
-    margin-left: auto;
+}
+
+// Hamburger: three bars that turn into an X while the menu is open.
+.nav-toggle {
+  display: none;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin: 0 -8px 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  span {
+    position: absolute;
+    left: 10px;
+    width: 20px;
+    height: 1.5px;
+    background: $ink;
+    border-radius: 1px;
+    transition: transform 200ms ease, opacity 200ms ease;
+    &:nth-child(1) {
+      top: 13px;
+    }
+    &:nth-child(2) {
+      top: 19.25px;
+    }
+    &:nth-child(3) {
+      top: 25.5px;
+    }
+  }
+  &:focus-visible {
+    outline: 2px solid $highlight-color;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+.nav.is-open .nav-toggle span {
+  &:nth-child(1) {
+    transform: translateY(6.25px) rotate(45deg);
+  }
+  &:nth-child(2) {
+    opacity: 0;
+  }
+  &:nth-child(3) {
+    transform: translateY(-6.25px) rotate(-45deg);
+  }
+}
+
+@media (max-width: $width-sm) {
+  .nav-toggle {
+    display: block;
+  }
+  // The menu drops down under the bar as a full-width panel.
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 4px $gutter-s 24px;
+    background: #fff;
+    border-bottom: 1px solid $line;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+  }
+  .nav.is-open .nav-menu {
+    display: flex;
+  }
+  .nav-links {
+    flex-direction: column;
+    gap: 0;
+    a {
+      padding: 14px 0;
+      font-size: 18px;
+      border-bottom: 1px solid $line;
+    }
+  }
+  .nav .btn {
+    width: 100%;
+    height: 44px;
+    margin-top: 20px;
+    font-size: 15px;
   }
 }
 
@@ -263,7 +348,7 @@ a {
 
   h1 {
     @include headline;
-    font-size: clamp(48px, 7vw, 84px);
+    font-size: clamp(50px, calc(7vw + 2px), 86px);
     max-width: 13em;
     margin: 0 auto;
     // rough-notation positions its mark against this.
@@ -290,7 +375,7 @@ a {
 }
 .hero-greeting {
   margin: 24px 0 0;
-  font-size: 17px;
+  font-size: 19px;
   color: $grey;
 }
 

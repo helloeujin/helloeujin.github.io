@@ -70,12 +70,7 @@
     // hero and section titles.
     letter-spacing: -0.006em;
     line-height: 1.12;
-    margin: 8px 0 10px;
-  }
-  .featured-desc {
-    font-size: 17px;
-    color: #444;
-    margin: 0;
+    margin: 8px 0 0;
   }
   &:hover .media img {
     transform: scale(1.03);
@@ -128,9 +123,15 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 56px 28px;
-  @media (max-width: 400px) {
+  // Each card ends at its own title, so a hover description sits right
+  // under that title rather than at the bottom of the row.
+  align-items: start;
+  @media (max-width: $width-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: $width-sm) {
     grid-template-columns: 1fr;
   }
 }
@@ -163,6 +164,28 @@
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+  // With a pointer, the description stays hidden until the card is hovered
+  // or focused. It hangs below the title in the grid's row gap (two lines
+  // fit in it), so showing it doesn't push the next row down. Touch screens
+  // have no hover, so there it always shows.
+  @media (hover: hover) {
+    position: relative;
+    .card-desc {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 180ms ease, transform 180ms ease;
+      pointer-events: none;
+    }
+    &:hover .card-desc,
+    &:focus-visible .card-desc {
+      opacity: 1;
+      transform: none;
+    }
   }
   &:hover .media img {
     transform: scale(1.03);

@@ -4,7 +4,7 @@ $width-md: 900px;
 $width-sm: 600px;
 
 // Layout
-$container: 1240px;
+$container: 1400px;
 $gutter: 32px;
 $gutter-s: 20px;
 $section-space: clamp(96px, 11vw, 144px);
@@ -27,13 +27,27 @@ $link-color: #5c5be2;
 $tag-tint: #eeeefc; // footer keyword pills
 
 // Type
-$font-body: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-$font-head: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+$font-body:
+  "Inter",
+  -apple-system,
+  BlinkMacSystemFont,
+  "Helvetica Neue",
+  Arial,
+  sans-serif;
+$font-head:
+  "Inter Tight",
+  "Inter",
+  -apple-system,
+  BlinkMacSystemFont,
+  "Helvetica Neue",
+  Arial,
+  sans-serif;
 
 @mixin headline {
   font-family: $font-head;
   font-weight: 500;
-  letter-spacing: -0.035em;
+  // letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   line-height: 1.05;
   color: $ink;
   text-wrap: balance;

@@ -75,10 +75,9 @@ const Featured = ({ project }) => (
     </div>
     <div className="featured-body">
       <p className="meta">
-        Featured · {project.outlet} · {project.year}
+        {[project.outlet, project.year].filter(Boolean).join(" · ")}
       </p>
       <h2 className="featured-title">{project.hed}</h2>
-      <p className="featured-desc">{project.desc}</p>
     </div>
   </a>
 );
