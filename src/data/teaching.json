@@ -1,13 +1,13 @@
 [
   {
     "date": "04.2026",
-    "school": "KDI school",
-    "desc": "Speaker at GDLN about Data Visualization for Decision Making",
+    "school": "KDI School of Public Policy and Management",
+    "desc": "Speaker on ‘Data Visualization for Decision Making’ at the Global Development Learning Network (GDLN), launched by the World Bank",
     "type": "talk"
   },
   {
     "date": "11.2025",
-    "school": "KDI school",
+    "school": "KDI School of Public Policy and Management",
     "desc": "Workshop about data visualization and visual storytelling",
     "type": "teaching"
   },

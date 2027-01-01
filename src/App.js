@@ -8,24 +8,64 @@ import { useEffect, useRef, useState } from "react";
 import { RoughNotation } from "react-rough-notation";
 import { HIGHLIGHT_COLOR, MARKER_COLOR, prefersReducedMotion } from "./shared";
 
-const Nav = () => (
-  <header className="nav">
-    <div className="nav-inner">
-      <a className="nav-name" href="#top">
-        Youjin Shin
-      </a>
-      <nav className="nav-links" aria-label="Sections">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#awards">Awards</a>
-        <a href="#talks">Talks</a>
-      </nav>
-      <a className="btn btn-light btn-small" href="#contact">
-        Contact
-      </a>
-    </div>
-  </header>
-);
+// On narrow screens the links and Contact fold into a menu behind a
+// hamburger button; on wider screens the button is hidden and the menu
+// is always shown in the bar.
+const Nav = () => {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    // Leaving the mobile layout with the menu open would leave it stuck open.
+    const wide = window.matchMedia("(min-width: 601px)");
+    const onWide = (e) => e.matches && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open]);
+
+  return (
+    <header className={open ? "nav is-open" : "nav"}>
+      <div className="nav-inner">
+        <a className="nav-name" href="#top" onClick={close}>
+          Youjin Shin
+        </a>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="nav-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+        <div className="nav-menu" id="nav-menu">
+          <nav className="nav-links" aria-label="Sections">
+            <a href="#work" onClick={close}>Work</a>
+            <a href="#about" onClick={close}>About</a>
+            <a href="#awards" onClick={close}>Awards</a>
+            <a href="#talks" onClick={close}>Talks</a>
+          </nav>
+          <a
+            className="btn btn-light btn-small"
+            href="#contact"
+            onClick={close}
+          >
+            Contact
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+};
 
 // A hand-drawn circle goes around "tell stories" shortly after the page
 // loads. Wait for web fonts first so it is drawn around the final word shape.

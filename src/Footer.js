@@ -63,35 +63,45 @@ const Footer = () => {
   const [titleSize, setTitleSize] = useState(null);
 
   useEffect(() => {
-    if (!topSeen || !titleRef.current) return;
-    setTitleSize(parseFloat(getComputedStyle(titleRef.current).fontSize));
+    if (!topSeen || !titleRef.current) return undefined;
+    const measure = () =>
+      setTitleSize(parseFloat(getComputedStyle(titleRef.current).fontSize));
+    measure();
+    // The title's size follows the window width, so measure again on resize;
+    // rough-notation redraws the circle itself when the text box changes.
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
   }, [topSeen]);
 
   useEffect(() => {
     const container = keywordsRef.current;
     if (!container) return undefined;
 
-    const { Engine, Runner, Bodies, Composite, Events } = Matter;
+    const { Engine, Runner, Bodies, Body, Composite, Events } = Matter;
     let stopPhysics;
+
+    // Floor and side walls for a box of the given size. They sit just
+    // outside it, so the pills rest against its edges.
+    const makeWalls = (width, height) => [
+      Bodies.rectangle(width / 2, height + 22, width + 100, 50, {
+        isStatic: true,
+      }),
+      Bodies.rectangle(-22, height / 2, 50, height * 2, {
+        isStatic: true,
+      }),
+      Bodies.rectangle(width + 22, height / 2, 50, height * 2, {
+        isStatic: true,
+      }),
+    ];
 
     const startPhysics = () => {
       const engine = Engine.create();
       const runner = Runner.create();
-      const width = container.clientWidth;
-      const height = container.clientHeight;
+      let width = container.clientWidth;
+      let height = container.clientHeight;
       const tagElements = [...container.querySelectorAll(".keyword-tag")];
 
-      const walls = [
-        Bodies.rectangle(width / 2, height + 22, width, 50, {
-          isStatic: true,
-        }),
-        Bodies.rectangle(-22, height / 2, 50, height * 2, {
-          isStatic: true,
-        }),
-        Bodies.rectangle(width + 22, height / 2, 50, height * 2, {
-          isStatic: true,
-        }),
-      ];
+      let walls = makeWalls(width, height);
 
       const tagBodies = tagElements.map((element, index) => {
         const tagWidth = element.offsetWidth;
@@ -122,7 +132,42 @@ const Footer = () => {
       Events.on(engine, "afterUpdate", syncTags);
       Runner.run(runner, engine);
 
+      // When the window is resized, rebuild the walls for the new box and
+      // bring back any pill the narrower box left outside, so the pile
+      // settles again within the new width.
+      const onResize = () => {
+        const newWidth = container.clientWidth;
+        const newHeight = container.clientHeight;
+        if (newWidth === width && newHeight === height) return;
+        width = newWidth;
+        height = newHeight;
+
+        Composite.remove(engine.world, walls);
+        walls = makeWalls(width, height);
+        Composite.add(engine.world, walls);
+
+        tagBodies.forEach((body) => {
+          const halfW = (body.bounds.max.x - body.bounds.min.x) / 2;
+          const halfH = (body.bounds.max.y - body.bounds.min.y) / 2;
+          const minX = halfW;
+          const maxX = Math.max(minX, width - halfW);
+          const { x, y } = body.position;
+          const clampedX = Math.min(Math.max(x, minX), maxX);
+          // A pill pushed below a shorter floor drops back in from the top.
+          const clampedY = y > height - halfH ? -halfH : y;
+          if (clampedX !== x || clampedY !== y) {
+            Body.setPosition(body, { x: clampedX, y: clampedY });
+            Body.setVelocity(body, { x: 0, y: 0 });
+            Body.setAngularVelocity(body, 0);
+          }
+        });
+      };
+
+      const resizeObserver = new ResizeObserver(onResize);
+      resizeObserver.observe(container);
+
       stopPhysics = () => {
+        resizeObserver.disconnect();
         Events.off(engine, "afterUpdate", syncTags);
         Runner.stop(runner);
         Composite.clear(engine.world, false);
